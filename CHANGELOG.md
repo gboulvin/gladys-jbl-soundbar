@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the JBL Soundbar integration, created from the Gladys JavaScript template.
+- JBL soundbar device over the local network (HTTPS and UPnP): volume, mute and power toggle, polled every minute.
+- Scene triggers `volume_changed` and `connection_changed`.
+- Scene actions: set the volume, select an input, select a sound mode, toggle power.
+- Dashboard widget `soundbar_remote` and the "Test the connection" configuration action.
+- Documentation and manifest texts in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` is at its latest version, `0.16.1` (no upgrade was available).
+
+### Removed
+
+- The template demo devices, weather driver, scene trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-jbl-soundbar/commits/main

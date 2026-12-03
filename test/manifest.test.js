@@ -12,6 +12,18 @@ import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
 
+const LANGUAGES = ['en', 'fr', 'de', 'es'];
+
+// Every multi-language object of the manifest (text with an `en` key).
+function* multiLanguageObjects(node) {
+  if (Array.isArray(node)) {
+    for (const item of node) yield* multiLanguageObjects(item);
+  } else if (node && typeof node === 'object') {
+    if (typeof node.en === 'string') yield node;
+    else for (const value of Object.values(node)) yield* multiLanguageObjects(value);
+  }
+}
+
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
 );
@@ -30,7 +42,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -160,7 +172,6 @@ test('section fields are purely presentational', () => {
 
 test('dynamic selects declare a source and no static options', () => {
   const dynamicSelects = allFields.filter((f) => f.source !== undefined);
-  assert.ok(dynamicSelects.length > 0, 'the template demonstrates a dynamic select');
   for (const field of dynamicSelects) {
     assert.equal(field.source, 'devices', 'the only core-defined source in V1 is "devices"');
     assert.equal(
@@ -196,9 +207,23 @@ test('the catalog description holds 10 to 100 characters per language', () => {
 test('field placeholders are multi-language objects', () => {
   // Like `label` and `description`: a plain string rejects the manifest.
   const withPlaceholder = allFields.filter((f) => f.placeholder !== undefined);
-  assert.ok(withPlaceholder.length > 0, 'the template demonstrates a placeholder');
   for (const field of withPlaceholder) {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('every manifest text is written in en, fr, de and es', () => {
+  let count = 0;
+  for (const text of multiLanguageObjects(manifest)) {
+    count += 1;
+    for (const lang of LANGUAGES) {
+      assert.ok(text[lang], `missing "${lang}" in ${JSON.stringify(text)}`);
+    }
+  }
+  assert.ok(count > 20);
+});
+
+test('the integration is local only', () => {
+  assert.deepEqual(manifest.transports, ['local']);
 });

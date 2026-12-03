@@ -3,176 +3,455 @@
   "type": "device",
   "name": "JBL Soundbar",
   "description": {
-    "en": "JBL soundbars: volume, inputs, sound mode, power off, via the JBL One app",
-    "fr": "Intégration JBL Soundbar pour Gladys Assistant.",
-    "de": "JBL Soundbar-Integration für Gladys Assistant.",
-    "es": "Integración de JBL Soundbar para Gladys Assistant."
+    "en": "Control your JBL soundbar: volume, inputs, sound mode and power",
+    "fr": "Pilotez votre barre de son JBL : volume, entrées, mode sonore, marche/arrêt",
+    "de": "JBL-Soundbar steuern: Lautstärke, Eingänge, Klangmodus, Ein/Aus",
+    "es": "Controle su barra JBL: volumen, entradas, modo de sonido y encendido"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-jbl-soundbar:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-jbl-soundbar/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the IP address of your soundbar (same network as Gladys) and the client certificate and key of the JBL One app, which the bar requires. The soundbar must be on to answer.",
+        "fr": "Saisissez l'adresse IP de votre barre de son (même réseau que Gladys) ainsi que le certificat et la clé client de l'application JBL One, exigés par la barre. Elle doit être allumée pour répondre.",
+        "de": "Geben Sie die IP-Adresse Ihrer Soundbar (gleiches Netzwerk wie Gladys) sowie Zertifikat und Schlüssel der JBL-One-App ein, die die Soundbar verlangt. Sie muss eingeschaltet sein.",
+        "es": "Introduzca la dirección IP de su barra (misma red que Gladys) y el certificado y la clave cliente de la app JBL One, que la barra exige. Debe estar encendida para responder."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/MrBearPresident/JBL_Soundbar",
+          "label": {
+            "en": "Home Assistant integration (reference)",
+            "fr": "Intégration Home Assistant (référence)",
+            "de": "Home-Assistant-Integration (Referenz)",
+            "es": "Integración de Home Assistant (referencia)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Soundbar IP address",
+        "fr": "Adresse IP de la barre de son",
+        "de": "IP-Adresse der Soundbar",
+        "es": "Dirección IP de la barra"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Local address of the soundbar, ideally reserved in your router.",
+        "fr": "Adresse locale de la barre de son, idéalement réservée dans votre routeur.",
+        "de": "Lokale Adresse der Soundbar, am besten im Router reserviert.",
+        "es": "Dirección local de la barra, idealmente reservada en su router."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_cert",
+      "type": "secret",
+      "label": {
+        "en": "Client certificate (PEM)",
+        "fr": "Certificat client (PEM)",
+        "de": "Client-Zertifikat (PEM)",
+        "es": "Certificado cliente (PEM)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Certificate of the JBL One app. Line breaks may be written \\n.",
+        "fr": "Certificat de l'application JBL One. Les retours à la ligne peuvent s'écrire \\n.",
+        "de": "Zertifikat der JBL-One-App. Zeilenumbrüche dürfen als \\n geschrieben werden.",
+        "es": "Certificado de la app JBL One. Los saltos de línea pueden escribirse \\n."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "client_key",
+      "type": "secret",
+      "label": {
+        "en": "Client private key (PEM)",
+        "fr": "Clé privée client (PEM)",
+        "de": "Privater Client-Schlüssel (PEM)",
+        "es": "Clave privada cliente (PEM)"
+      },
+      "description": {
+        "en": "Private key matching the certificate. Line breaks may be written \\n.",
+        "fr": "Clé privée associée au certificat. Les retours à la ligne peuvent s'écrire \\n.",
+        "de": "Zum Zertifikat gehörender privater Schlüssel. Zeilenumbrüche dürfen als \\n geschrieben werden.",
+        "es": "Clave privada del certificado. Los saltos de línea pueden escribirse \\n."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the bar is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la barre, en secondes (une minute minimum).",
+        "de": "Wie oft die Soundbar gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la barra, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "volume_changed",
+      "label": {
+        "en": "Volume changed",
+        "fr": "Volume modifié",
+        "de": "Lautstärke geändert",
+        "es": "Volumen cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The soundbar volume changed (remote, app or Gladys).",
+        "fr": "Le volume de la barre de son a changé (télécommande, appli ou Gladys).",
+        "de": "Die Lautstärke der Soundbar hat sich geändert (Fernbedienung, App oder Gladys).",
+        "es": "El volumen de la barra cambió (mando, app o Gladys)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Soundbar",
+            "fr": "Barre de son",
+            "de": "Soundbar",
+            "es": "Barra de sonido"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "New volume",
+            "fr": "Nouveau volume",
+            "de": "Neue Lautstärke",
+            "es": "Nuevo volumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Soundbar online or offline",
+        "fr": "Barre de son en ligne ou hors ligne",
+        "de": "Soundbar online oder offline",
+        "es": "Barra en línea o fuera de línea"
+      },
+      "description": {
+        "en": "The soundbar became reachable or stopped answering (standby, power off).",
+        "fr": "La barre de son est devenue joignable ou ne répond plus (veille, arrêt).",
+        "de": "Die Soundbar ist erreichbar geworden oder antwortet nicht mehr (Standby, Aus).",
+        "es": "La barra volvió a ser accesible o dejó de responder (reposo, apagado)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Soundbar",
+            "fr": "Barre de son",
+            "de": "Soundbar",
+            "es": "Barra de sonido"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "online",
+          "type": "number",
+          "label": {
+            "en": "Online (1) or offline (0)",
+            "fr": "En ligne (1) ou hors ligne (0)",
+            "de": "Online (1) oder offline (0)",
+            "es": "En línea (1) o fuera (0)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_volume",
+      "label": {
+        "en": "Set the volume",
+        "fr": "Régler le volume",
+        "de": "Lautstärke einstellen",
+        "es": "Ajustar el volumen"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Set the soundbar volume between 0 and 100.",
+        "fr": "Règle le volume de la barre de son entre 0 et 100.",
+        "de": "Stellt die Lautstärke der Soundbar zwischen 0 und 100 ein.",
+        "es": "Ajusta el volumen de la barra entre 0 y 100."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "Volume",
+            "fr": "Volume",
+            "de": "Lautstärke",
+            "es": "Volumen"
+          },
+          "required": true,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "Volume applied",
+            "fr": "Volume appliqué",
+            "de": "Eingestellte Lautstärke",
+            "es": "Volumen aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "select_input",
+      "label": {
+        "en": "Select an input",
+        "fr": "Choisir une entrée",
+        "de": "Eingang wählen",
+        "es": "Elegir una entrada"
+      },
+      "description": {
+        "en": "Switch the soundbar to HDMI, TV or Bluetooth.",
+        "fr": "Bascule la barre de son sur HDMI, TV ou Bluetooth.",
+        "de": "Schaltet die Soundbar auf HDMI, TV oder Bluetooth.",
+        "es": "Cambia la barra a HDMI, TV o Bluetooth."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "input",
+          "type": "select",
+          "label": {
+            "en": "Input",
+            "fr": "Entrée",
+            "de": "Eingang",
+            "es": "Entrada"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "hdmi",
+              "label": {
+                "en": "HDMI",
+                "fr": "HDMI",
+                "de": "HDMI",
+                "es": "HDMI"
+              }
+            },
+            {
+              "value": "tv",
+              "label": {
+                "en": "TV",
+                "fr": "TV",
+                "de": "TV",
+                "es": "TV"
+              }
+            },
+            {
+              "value": "bluetooth",
+              "label": {
+                "en": "Bluetooth",
+                "fr": "Bluetooth",
+                "de": "Bluetooth",
+                "es": "Bluetooth"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_sound_mode",
+      "label": {
+        "en": "Select a sound mode",
+        "fr": "Choisir un mode sonore",
+        "de": "Klangmodus wählen",
+        "es": "Elegir un modo de sonido"
+      },
+      "description": {
+        "en": "Press a sound mode key: smart mode, bass boost, Atmos or rear.",
+        "fr": "Appuie sur un mode sonore : smart, bass, Atmos ou arrière.",
+        "de": "Drückt eine Klangmodus-Taste: Smart, Bass, Atmos oder Rear.",
+        "es": "Pulsa un modo de sonido: smart, bajos, Atmos o trasero."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Sound mode",
+            "fr": "Mode sonore",
+            "de": "Klangmodus",
+            "es": "Modo de sonido"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "surround",
+              "label": {
+                "en": "Smart mode",
+                "fr": "Mode Smart",
+                "de": "Smart-Modus",
+                "es": "Modo Smart"
+              }
+            },
+            {
+              "value": "bass_boost",
+              "label": {
+                "en": "Bass boost",
+                "fr": "Bass",
+                "de": "Bassverstärkung",
+                "es": "Refuerzo de bajos"
+              }
+            },
+            {
+              "value": "atmos",
+              "label": {
+                "en": "Atmos level",
+                "fr": "Niveau Atmos",
+                "de": "Atmos-Stufe",
+                "es": "Nivel Atmos"
+              }
+            },
+            {
+              "value": "rear",
+              "label": {
+                "en": "Rear speakers",
+                "fr": "Enceintes arrière",
+                "de": "Rear-Lautsprecher",
+                "es": "Altavoces traseros"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "toggle_power",
+      "label": {
+        "en": "Toggle power",
+        "fr": "Basculer marche/arrêt",
+        "de": "Ein/Aus umschalten",
+        "es": "Alternar encendido"
+      },
+      "description": {
+        "en": "Press the power key: turns the soundbar off, or back on.",
+        "fr": "Appuie sur la touche marche/arrêt : éteint la barre de son, ou la rallume.",
+        "de": "Drückt die Ein/Aus-Taste: schaltet die Soundbar aus oder wieder ein.",
+        "es": "Pulsa el botón de encendido: apaga la barra o la enciende."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "soundbar_remote",
+      "label": {
+        "en": "Soundbar remote",
+        "fr": "Télécommande barre de son",
+        "de": "Soundbar-Fernbedienung",
+        "es": "Mando de la barra"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Live volume, address and shortcuts: power, volume, inputs.",
+        "fr": "Volume en direct, adresse et raccourcis : marche/arrêt, volume, entrées.",
+        "de": "Live-Lautstärke, Adresse und Kurzbefehle: Ein/Aus, Lautstärke, Eingänge.",
+        "es": "Volumen en vivo, dirección y atajos: encendido, volumen, entradas."
+      },
+      "icon": "volume-2",
       "action_timeout_seconds": 15
     }
   ]
