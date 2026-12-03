@@ -1,20 +1,32 @@
 # JBL Soundbar
 
-JBL soundbars: volume, inputs, sound mode, power off, via the JBL One app
+JBL soundbars: control the volume, mute, inputs, sound mode and power from Gladys, over your home network.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **JBL Soundbar** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store. Search for **JBL Soundbar**, click **Install**, and wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Fill in the **Configuration** tab:
+
+- **Soundbar IP address**: the local address of the bar (reserve it in your router). The bar must be on the same network as Gladys.
+- **Client certificate and key (PEM)**: the bar only talks to clients presenting the certificate of the JBL One app. This integration does not ship it: provide your own (the [Home Assistant integration](https://github.com/MrBearPresident/JBL_Soundbar) documents where it comes from). Line breaks can be written `\n`.
+- **Refresh interval**: how often the bar is read (one minute minimum).
+
+Then use **Test the connection**.
+
+> The integration is **local only** (HTTPS and UPnP on your network): no cloud account is involved. The bar is unreachable in deep standby.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **JBL Soundbar** device offers a volume slider, a mute switch and a power button. The bar only has a power _toggle_ key and does not report its power state: pressing the button turns it off or back on.
+
+## Scenes and dashboards
+
+- **Triggers**: _Volume changed_ (variable `volume`) and _Soundbar online or offline_ (variable `online`).
+- **Actions**: set the volume, select an input (HDMI, TV, Bluetooth), select a sound mode (smart, bass boost, Atmos, rear) and toggle power.
+- **Widget** _Soundbar remote_: live volume, configured address, and buttons for power, volume and the TV input.
 
 ## Help
 

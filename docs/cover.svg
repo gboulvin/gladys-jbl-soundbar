@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1b1b1b"/>
+  <rect y="474" width="800" height="60" fill="#ff3300"/>
+  <rect x="90" y="150" width="620" height="120" rx="40" fill="#2e2e2e" stroke="#ff3300" stroke-width="6"/>
+  <g fill="#555">
+    <circle cx="170" cy="210" r="34"/><circle cx="270" cy="210" r="34"/>
+    <circle cx="530" cy="210" r="34"/><circle cx="630" cy="210" r="34"/>
+  </g>
+  <g fill="#ff3300">
+    <circle cx="170" cy="210" r="12"/><circle cx="270" cy="210" r="12"/>
+    <circle cx="530" cy="210" r="12"/><circle cx="630" cy="210" r="12"/>
+  </g>
+  <g fill="none" stroke="#ff3300" stroke-width="8" stroke-linecap="round">
+    <path d="M330 175 q-22 35 0 70"/><path d="M470 175 q22 35 0 70"/>
+    <path d="M300 160 q-40 50 0 100" opacity=".5"/><path d="M500 160 q40 50 0 100" opacity=".5"/>
+  </g>
+  <text x="400" y="380" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="700" text-anchor="middle" fill="#ffffff">JBL Soundbar</text>
+  <text x="400" y="433" font-family="Arial, Helvetica, sans-serif" font-size="34" text-anchor="middle" fill="#bbbbbb">Gladys Assistant</text>
+</svg>
